@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "DRIVE//OS",
+  "version": "2.1.0",
+  "description": "A keyboard-first operating system for Google Drive: explorer, tabs, terminal, command palette.",
+  "permissions": [
+    "identity",
+    "storage",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://www.googleapis.com/*",
+    "https://people.googleapis.com/*",
+    "https://drive.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open DRIVE//OS"
+  },
+  "omnibox": {
+    "keyword": "dr"
+  },
+  "commands": {
+    "open-driveos": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Open DRIVE//OS"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://drive.google.com/*"],
+      "js": ["content/launcher.js"],
+      "css": ["content/launcher.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["app/index.html", "app/icon.svg"],
+      "matches": ["https://drive.google.com/*"]
+    }
+  ],
+  "oauth2": {
+    "client_id": "949525354636-hgm0efgn4aq4bm6mip11tfcj7j9l3r38.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/drive", "https://www.googleapis.com/auth/contacts.readonly"]
+  }
+}

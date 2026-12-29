@@ -1,0 +1,12 @@
+#dos-launch {
+  position: fixed; left: 18px; bottom: 18px; z-index: 2147483000;
+  padding: 7px 14px; border-radius: 6px; cursor: pointer;
+  font: 700 12px/1 "JetBrains Mono", "Cascadia Code", Consolas, monospace; letter-spacing: .14em;
+  color: #3dff9a; background: #070b09; border: 1px solid rgba(61, 255, 154, .45);
+  box-shadow: 0 0 0 1px #070b09, 0 0 18px -4px rgba(61, 255, 154, .55), 0 8px 24px rgba(0, 0, 0, .35);
+  text-shadow: 0 0 8px rgba(61, 255, 154, .5);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+#dos-launch:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px #070b09, 0 0 26px -2px rgba(61, 255, 154, .75), 0 10px 28px rgba(0, 0, 0, .4); }
+#dos-launch .dos-l { margin-right: 6px; }
+#dos-launch .dos-s { color: #4fd6ff; }

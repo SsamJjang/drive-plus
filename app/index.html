@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="graphite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DRIVE//OS</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="os.css">
+</head>
+<body>
+
+<div id="boot">
+  <div id="boot-log"></div>
+  <div id="boot-actions" hidden>
+    <button class="btn" id="boot-retry">retry auth</button>
+    <button class="btn" id="boot-demo">boot demo mode</button>
+  </div>
+</div>
+
+<div id="os" hidden>
+  <header id="topbar">
+    <nav id="crumbs"></nav>
+    <div id="netlight"></div>
+    <div id="clock"></div>
+  </header>
+
+  <div id="workspace">
+    <aside id="rail">
+      <div id="rail-mounts"></div>
+      <div id="rail-pins"></div>
+    </aside>
+
+    <main id="main">
+      <div id="tabs"></div>
+      <div id="filter" hidden><span class="fl">/</span><input spellcheck="false" autocomplete="off" placeholder="filter"><span class="fx">×</span></div>
+      <div id="listwrap">
+        <div id="listhead"></div>
+        <div id="list" tabindex="0"></div>
+        <div id="dropzone" hidden><div>upload to <span id="dz-path"></span></div></div>
+      </div>
+    </main>
+
+    <aside id="inspector"></aside>
+
+    <section id="term">
+      <div id="term-grip"></div>
+      <div id="term-scroll">
+        <div id="term-out"></div>
+        <div id="term-line"><span id="term-prompt"></span><input id="term-in" spellcheck="false" autocomplete="off" autocapitalize="off"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer id="statusbar">
+    <span id="sb-mode" class="mode">NORMAL</span>
+    <span id="sb-main"></span>
+    <span id="mini" hidden><span id="mini-q"></span><input id="mini-in" spellcheck="false" autocomplete="off"></span>
+    <span class="sp"></span>
+    <span id="sb-clip"></span>
+    <span id="sb-api"></span>
+  </footer>
+</div>
+
+<div id="palette" hidden>
+  <div class="pal-box">
+    <div class="pal-top"><span class="pal-caret">›</span><input id="pal-in" spellcheck="false" autocomplete="off" placeholder="search"></div>
+    <div id="pal-list"></div>
+  </div>
+</div>
+
+<div id="editor" hidden>
+  <div class="ed-box">
+    <div class="ed-head"><span id="ed-title"></span><span class="ed-btns"><button class="btn" id="ed-save">^S save</button><button class="btn" id="ed-close">^X exit</button></span></div>
+    <div class="ed-body"><pre id="ed-gutter"></pre><textarea id="ed-text" spellcheck="false" wrap="off"></textarea></div>
+    <div class="ed-foot"><span id="ed-msg"></span><span class="sp"></span><span id="ed-status"></span></div>
+  </div>
+</div>
+
+<div id="help" hidden>
+  <div class="help-box">
+    <div class="help-head"><span>keys</span><button class="ibtn" data-close>×</button></div>
+    <div class="help-cols">
+      <section><h4>move</h4>
+        <p><kbd>j</kbd><kbd>k</kbd> / arrows: down, up</p><p><kbd>l</kbd> <kbd>↵</kbd>: open</p><p><kbd>h</kbd> <kbd>⌫</kbd>: parent dir</p>
+        <p><kbd>gg</kbd> <kbd>G</kbd>: top, bottom</p><p><kbd>^d</kbd> <kbd>^u</kbd>: half page</p><p><kbd>Alt ←</kbd> <kbd>Alt →</kbd> <kbd>-</kbd>: back, fwd</p>
+        <p><kbd>1</kbd>…<kbd>7</kbd>: mounts</p><p><kbd>gh</kbd> ~ <kbd>gs</kbd> shared <kbd>g*</kbd> starred</p><p><kbd>gr</kbd> recent <kbd>gd</kbd> drives <kbd>gx</kbd> trash</p>
+      </section>
+      <section><h4>select &amp; act</h4>
+        <p><kbd>space</kbd>: toggle select</p><p><kbd>J</kbd><kbd>K</kbd> / <kbd>⇧</kbd>+arrows: extend</p><p><kbd>^a</kbd>: select all</p>
+        <p><kbd>^c</kbd> copy · <kbd>^x</kbd> cut · <kbd>^v</kbd> paste</p><p><kbd>r</kbd>: rename · <kbd>s</kbd>: star</p><p><kbd>d</kbd> / <kbd>Del</kbd>: trash (undoable)</p>
+        <p><kbd>N</kbd>: new folder · <kbd>n</kbd>: new doc…</p><p><kbd>u</kbd>: upload · <kbd>D</kbd>: download</p><p><kbd>e</kbd>: edit text in nano</p>
+      </section>
+      <section><h4>view</h4>
+        <p><kbd>/</kbd>: fuzzy filter</p><p><kbd>^K</kbd>: palette (<kbd>&gt;</kbd> cmds, <kbd>:</kbd> shell)</p><p><kbd>^L</kbd>: jump to path</p>
+        <p><kbd>:</kbd> / <kbd>^`</kbd>: terminal</p><p><kbd>v</kbd>: grid/list · <kbd>i</kbd>: inspector</p><p><kbd>S</kbd>: cycle sort · <kbd>O</kbd>: reverse</p>
+        <p><kbd>T</kbd>: open in new browser tab</p><p><kbd>t</kbd> new tab · <kbd>W</kbd> close · <kbd>[</kbd><kbd>]</kbd></p><p><kbd>P</kbd>: pin folder · <kbd>R</kbd>: refresh</p><p><kbd>o</kbd>: open in Drive · <kbd>c</kbd>: copy link</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="ctxmenu" hidden></div>
+<div id="toasts"></div>
+<div id="dragghost"></div>
+<input type="file" id="file-picker" multiple hidden>
+
+<script src="../core/algorithm.js"></script>
+<script src="js/util.js"></script>
+<script src="js/host.js"></script>
+<script src="js/api.js"></script>
+<script src="js/mock.js"></script>
+<script src="js/vfs.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/term.js"></script>
+<script src="js/palette.js"></script>
+<script src="js/os.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
